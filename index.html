@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לומדת דפיברילטור</title>
+<meta name="claude:search" content="לומדה אינטראקטיבית בעברית לשימוש בדפיברילטור (AED) מדגם HeartSine Samaritan PAD 350P ולהחייאה בסיסית. הלומד עובר שלב אחר שלב: זיהוי דום לב, שרשרת ההצלה, תרגול קצב עיסויים, הכרת המכשיר, סימולציית הפעלה עם הנחיות קוליות, מצבים מיוחדים, סרטון ומבחן מסכם. עיצוב בצבעי המכשיר: צהוב, כחול כהה ואדום. קורס עזרה ראשונה, הדרכת החייאה, מדריך AED.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1330);--ink:light-dark(#111a33,#eef2fb);--soft:light-dark(#4a5572,#aab4cf);
+--navy:#0f1f4b;--yel:#ffc72c;--yel2:light-dark(#fff4cc,#2a2a14);--red:#e1251b;--red2:light-dark(#fde8e6,#3a1416);
+--ok:light-dark(#0a7a4a,#3ad08a);--ok2:light-dark(#e4f6ec,#0f3324);--card:light-dark(#f3f5fa,#121d42);--line:light-dark(#dde2ee,#24305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:900}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4.4vw,42px)}h3{font-size:21px;font-weight:800}
+p{margin:0 0 .9em;max-width:68ch}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand svg{flex:none}
+.bar{flex:1;height:10px;background:#ffffff26;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+.pct{font-weight:700;font-size:14px;white-space:nowrap}
+nav.scroll{display:flex;gap:6px;padding:0 0 10px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;color:#d7def3;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:20px;background:#ffffff14;white-space:nowrap}
+nav a.on{background:var(--yel);color:var(--navy);font-weight:700}
+nav a.done:not(.on)::before{content:"✓ ";color:var(--yel)}
+section.mod{display:none;padding:34px 0 60px}
+section.mod.show{display:block}
+.hero{background:var(--navy);color:#fff;padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero p{color:#d7def3;font-size:19px}
+.hero .dev{max-width:400px;margin:auto;filter:drop-shadow(0 18px 30px #0007)}
+.kicker{color:var(--yel);font-weight:800;font-size:17px;margin-bottom:8px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 26px;border:0;border-radius:30px;background:var(--yel);color:var(--navy);font-weight:900;font-size:19px}
+.ghost{min-height:44px;padding:8px 18px;border-radius:24px;border:2px solid var(--line);background:none;color:var(--ink);font-weight:700}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:24px 0}
+.fact{background:#ffffff12;border-radius:14px;padding:14px}
+.fact b{display:block;font-size:24px;color:var(--yel);line-height:1.1;margin-bottom:6px}.fact span b{display:inline;font-size:inherit;color:#fff;margin:0}
+.fact span{font-size:15px;color:#d7def3}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border-radius:18px;padding:22px}
+.note{border-inline-start:5px solid var(--yel);background:var(--yel2);padding:14px 18px;border-radius:10px;margin:16px 0}
+.warn{border-inline-start:5px solid var(--red);background:var(--red2);padding:14px 18px;border-radius:10px;margin:16px 0}
+.good{border-inline-start:5px solid var(--ok);background:var(--ok2);padding:14px 18px;border-radius:10px;margin:16px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:36px;flex-wrap:wrap}
+.gate{flex-basis:100%;border-radius:12px;padding:12px 16px;font-size:16px}
+.gate.no{background:var(--red2);border-inline-start:5px solid var(--red)}
+.gate.ok{background:var(--ok2);border-inline-start:5px solid var(--ok)}
+.gate ul{margin:6px 0 0;padding-inline-start:20px}
+.cta.locked{opacity:.55}
+nav a.lock{opacity:.45}
+nav a.lock::after{content:" 🔒";font-size:11px}
+.need{outline:3px solid var(--red)!important;outline-offset:3px;animation:needb 1s ease-in-out infinite}
+@keyframes needb{50%{outline-color:transparent;box-shadow:0 0 0 7px #e1251b40}}
+.vstat{font-weight:700;margin-top:10px}
+.lead{font-size:19px;color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:24px;border:2px solid var(--line);background:none;color:var(--ink);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ecg{background:#04120a;border-radius:14px;overflow:hidden;height:170px;position:relative}
+.ecg svg{position:absolute;inset:0;width:200%;height:100%;animation:run 3s linear infinite}
+.ecg .lbl{position:absolute;top:10px;inset-inline-start:14px;color:#6dff9e;font-weight:700;font-size:15px;z-index:1}
+@keyframes run{to{transform:translateX(50%)}}
+.verdict{font-size:20px;font-weight:800;margin-top:12px}
+.slider{width:100%;height:44px;accent-color:var(--red)}
+.surv{height:56px;background:var(--card);border-radius:12px;overflow:hidden;margin:10px 0}
+.surv i{display:flex;align-items:center;justify-content:flex-end;padding:0 14px;height:100%;background:var(--red);color:#fff;font-weight:900;font-size:22px;transition:width .3s;white-space:nowrap}
+.big{font-size:clamp(40px,7vw,64px);font-weight:900;line-height:1;color:var(--red)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.scen .card{display:flex;flex-direction:column;gap:10px}
+.scen .q{font-weight:700;flex:1}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button,.opt{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;text-align:start}
+.fb{display:none;border-radius:10px;padding:10px 14px;font-size:16px}
+.fb.ok{display:block;background:var(--ok2);border-inline-start:5px solid var(--ok)}
+.fb.no{display:block;background:var(--red2);border-inline-start:5px solid var(--red)}
+.order{display:grid;gap:8px;margin:14px 0}
+.order button{min-height:52px;text-align:start;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:17px}
+.order button.placed{background:var(--ok2);border-color:var(--ok)}
+.order button.shake{animation:shake .35s;border-color:var(--red)}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-weight:900;font-size:21px}
+:root[data-theme=dark] .steps li::before{background:var(--yel);color:var(--navy)}
+.pad{width:100%;aspect-ratio:1.4;max-height:260px;border-radius:22px;border:0;background:var(--red);color:#fff;font-size:24px;font-weight:900;touch-action:manipulation;user-select:none;box-shadow:0 8px 0 #9c1510;transition:transform .05s}
+.pad:active,.pad.hit{transform:translateY(6px);box-shadow:0 2px 0 #9c1510}
+.gauge{position:relative;height:40px;border-radius:10px;background:linear-gradient(to left,var(--red2) 0 25%,var(--ok2) 25% 55%,var(--red2) 55%);margin:8px 0 4px}
+.gauge::after{content:"";position:absolute;inset-block:0;inset-inline-start:25%;width:30%;border:2px dashed var(--ok);border-radius:6px}
+.needle{position:absolute;top:-6px;bottom:-6px;width:6px;border-radius:3px;background:var(--ink);inset-inline-start:0;transition:inset-inline-start .2s}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.bpm{font-size:46px;font-weight:900;line-height:1}
+.part{cursor:pointer}
+.part:hover,.part:focus{filter:brightness(1.2)}
+.partinfo{min-height:150px}
+.devwrap{max-width:380px;margin:auto;width:100%}.devwrap svg,.hero .dev svg{width:100%;height:auto;display:block}.hero .dev{width:100%}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.voicebox{display:inline-flex;gap:12px;align-items:center;min-height:56px;padding:10px 18px;margin:4px 0 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:20px;font-weight:800;cursor:pointer}
+.voicebox input{width:28px;height:28px;flex:none;accent-color:var(--red);cursor:pointer}
+.voicebox svg{flex:none;color:var(--red)}
+.voicebox small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.screen{background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;min-height:96px;display:flex;gap:12px;align-items:flex-start}
+.screen .spk{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yel);display:grid;place-items:center}
+.screen p{margin:0;font-size:19px;font-weight:700}
+.screen small{display:block;color:#b9c4e4;font-weight:400;font-size:15px;margin-top:4px}
+.blink{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+.pulse{animation:pu 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.12)}}
+.body svg{width:100%;max-width:340px;display:block;margin:auto;touch-action:manipulation}
+.zone{fill:#ffc72c55;stroke:#e1251b;stroke-width:3;stroke-dasharray:7 5;display:none}
+.zone.now{display:inline;animation:pu 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#padUI,#bodySvg{user-select:none;-webkit-user-select:none}
+.padstep{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:17px}
+.padstep b{color:var(--yel)}
+.tray{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.chip{touch-action:none;user-select:none;cursor:grab;width:78px;height:96px;border-radius:14px;background:#fff;border:3px solid #0f1f4b;display:grid;place-items:center;position:relative;box-shadow:0 4px 10px #0003}
+.chip::before{content:"";position:absolute;inset:12px 14px;border-radius:8px;background:#6f86c9}
+.chip span{position:relative;color:#fff;font-weight:900;font-size:24px}
+.chip.sel{outline:4px solid var(--red);outline-offset:2px}
+.chip.used{visibility:hidden}
+.chip.wait{opacity:.35;cursor:default}
+.ghost-pad{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(.8);opacity:.9}
+.padsel{display:flex;gap:8px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.padsel button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.padsel button[aria-pressed=true]{border-color:var(--red);background:var(--red2)}
+.padsel button:disabled{opacity:.4}
+.simact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simact button{min-height:48px;padding:8px 18px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:800}
+:root[data-theme=dark] .simact button{background:var(--yel);color:var(--navy)}
+.simact button.alt{background:none;border:2px solid var(--line);color:var(--ink)}
+details{background:var(--card);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-size:18px;min-height:48px;display:flex;align-items:center}
+details p{margin-top:0}
+.vid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:900px}
+.vcard{display:block;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;background:var(--card)}
+.thumb{aspect-ratio:16/9;background:var(--navy);display:grid;place-items:center;position:relative}
+.thumb .play{width:78px;height:78px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px #0008}
+.thumb em{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#fff;font-style:normal;font-size:14px;padding:2px 8px;border-radius:6px}
+.vbox{aspect-ratio:16/9;background:#000;display:grid;place-items:center}.vbox video{width:100%;height:100%;display:block}
+.vmiss{color:#fff;text-align:center;padding:20px}.vmiss a{color:var(--yel);font-weight:700}
+.vcard div.t{padding:14px 18px}
+.vcard b{display:block;font-size:19px}
+.vcard span{color:var(--soft);font-size:15px}
+.qbox{max-width:760px}
+.qnum{color:var(--soft);font-weight:700}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt.right{border-color:var(--ok);background:var(--ok2)}
+.opt.wrong{border-color:var(--red);background:var(--red2)}
+.result{text-align:center;padding:30px 0}
+.cert{background:var(--navy);color:#fff;border-radius:22px;padding:28px;margin-top:20px;text-align:start}
+.cert h3{color:var(--yel)}
+.cert ol{margin:0;padding-inline-start:22px}
+.cert li{margin-bottom:6px}
+input.txt{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.small{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.grid2,.sim{grid-template-columns:minmax(0,1fr)}.hero .dev{max-width:260px}.facts{grid-template-columns:minmax(0,1fr)}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><span>לומדת דפיברילטור</span></div>
+   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+   <div class="pct" id="pct">0%</div>
+  </div>
+  <nav class="scroll" id="nav" aria-label="פרקי הלומדה"></nav>
+ </div>
+</header>
+
+<main>
+<!-- 1 -->
+<section class="mod" id="intro" style="padding:0">
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <div class="kicker">לומדה לשימוש בדפיברילטור · HeartSine Samaritan PAD 350P</div>
+    <h1>אתם יכולים להציל חיים. המכשיר יעזור לכם</h1>
+    <p>דפיברילטור הוא מכשיר שמדבר אליכם בעברית ואומר לכם בדיוק מה לעשות. הוא לא ייתן מכת חשמל למי שלא צריך אותה. הלומדה כוללת 11 פרקים קצרים עם תרגול, סימולציה ומבחן, ונמשכת כ-20 דקות. בסופה תדעו מתי לחבר את המכשיר, איך להפעיל אותו ומה לעשות עד שמד"א מגיע.</p>
+    <div class="facts">
+     <div class="fact"><b>1. מזהים</b><span>אדם התמוטט, <b>לא מגיב</b> כשקוראים לו ומטפחים על כתפיו, ו<b>לא נושם כרגיל</b> (או רק מחרחר)? זה דום לב, והוא צריך דפיברילטור.</span></div>
+     <div class="fact"><b>2. מזעיקים</b><span>מתקשרים מיד ל-<b>101</b> (מד"א) ומפעילים רמקול, כדי שהידיים יהיו פנויות והמוקדן ידריך אתכם. שולחים מישהו להביא דפיברילטור.</span></div>
+     <div class="fact"><b>3. ממהרים</b><span>כל דקה שעוברת בלי דפיברילטור <b>מורידה את הסיכוי של האדם לשרוד בכ-10%</b>. לכן מתחילים עיסויים מיד ומחברים את המכשיר ברגע שהוא מגיע.</span></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="cta" data-go="heart" id="startBtn">מתחילים ←</button><button class="cta" id="resumeBtn" hidden></button></div>
+    <p class="small" id="resumeNote" hidden style="color:#d7def3;margin-top:10px"></p>
+   </div>
+   <div class="dev" id="heroDev"></div>
+  </div>
+ </div>
+ <div class="wrap" style="padding-top:30px">
+  <div class="grid2">
+   <div>
+    <h3>למה הלומדה הזו</h3>
+    <p>מאז 2017 מוצב דפיברילטור מדגם Samaritan PAD 350P בכל תחנה ומתקן, במקום מרכזי ומוכר (למשל ליד יומן התחנה), עם שילוט הכוונה. מכשיר במקום מרכזי עוזר רק אם מי שעומד לידו יודע לא לפחד ממנו.</p>
+    <p>התוכן מבוסס על ההדרכה הפנימית, ומעודכן להנחיות ההחייאה העדכניות לאנשים שאינם אנשי רפואה (ERC 2021, AHA 2020/2025 ומד"א).</p>
+   </div>
+   <div class="note"><b>חשוב לדעת:</b> הלומדה לא מחליפה קורס החייאה מעשי עם בובה. היא מכינה אתכם לפעול נכון ומהר. בכל שאלה מקצועית פנו למחלקת הרפואה.</div>
+  </div>
+  <div class="pager"><span></span><button class="cta" data-go="heart">לפרק הבא ←</button></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="mod" id="heart"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 2</div>
+ <h2>דום לב: הלב מפרפר במקום לשאוב</h2>
+ <p class="lead">בדום לב הלב מפסיק להזרים דם. תוך שניות האדם מאבד הכרה ומפסיק לנשום כרגיל. ברוב המקרים אצל מבוגרים, הבעיה היא "קצר חשמלי" בלב שנקרא <b>פרפור חדרים (VF)</b>.</p>
+ <div class="grid2">
+  <div>
+   <div class="tabs" role="group" aria-label="סוג קצב">
+    <button data-ecg="nsr" aria-pressed="false">לב תקין</button>
+    <button data-ecg="vf" aria-pressed="true">פרפור חדרים</button>
+    <button data-ecg="asys" aria-pressed="false">קו ישר</button>
+   </div>
+   <div class="ecg"><div class="lbl" id="ecgLbl"></div><svg id="ecgSvg" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+   <div class="verdict" id="ecgV"></div>
+   <p id="ecgT"></p>
+  </div>
+  <div>
+   <div class="card">
+    <h3>מה הדפיברילטור עושה?</h3>
+    <p>הוא נותן מכת חשמל קצרה שעוצרת את הפעילות החשמלית הכאוטית, מעין <b>RESTART</b> ללב, ומאפשר לקוצב הטבעי של הלב לחזור לעבוד בצורה מסודרת.</p>
+    <h3>מיתוס מהסרטים</h3>
+    <p>בסרטים נותנים שוק לאדם עם "קו ישר". במציאות זה לא עובד: בקו ישר אין פעילות חשמלית לאפס. במצב כזה המכשיר יגיד "שוק אינו מומלץ" וימשיך להדריך אתכם בעיסויים.</p>
+   </div>
+   <div class="good"><b>המסקנה החשובה:</b> אתם לא מחליטים אם לתת שוק. <b>המכשיר מאבחן</b> ומחליט לבד. התפקיד שלכם הוא לחבר אותו מהר ולעסות.</div>
+  </div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 3 -->
+<section class="mod" id="when"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 3</div>
+ <h2>מתי מחברים דפיברילטור?</h2>
+ <div class="grid2">
+  <div>
+   <p class="lead">הכלל פשוט. אם האדם <b>לא מגיב</b> וגם <b>לא נושם כרגיל</b>, זה דום לב: מתחילים עיסויים ומחברים דפיברילטור.</p>
+   <p>התמונה הטיפוסית היא אדם שמתמוטט פתאום ולא זז.</p>
+  </div>
+  <div class="warn"><b>שתי מלכודות נפוצות:</b><br>1. <b>נשימות דג</b> (נשימות אגונאליות - גאספינג), נשימות איטיות ורועשות כמו "שאיפת אוויר", <u>אינן נשימה תקינה</u>. זה סימן לדום לב.<br>2. <b>אל תחפשו דופק.</b> גם אנשי מקצוע טועים בזה, וזה מבזבז זמן יקר. לא מגיב ולא נושם כרגיל מספיק כדי להתחיל.</div>
+ </div>
+ <h3 style="margin-top:20px">תרגול: מה תעשו?</h3>
+ <div class="scen" id="scen"></div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 4 -->
+<section class="mod" id="time"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 4</div>
+ <h2>כל דקה קובעת</h2>
+ <div class="grid2">
+  <div>
+   <p class="lead">כל דקה של עיכוב בדפיברילציה מורידה את סיכויי ההישרדות בכ-10%. אחרי דקות ספורות בלי טיפול הסיכוי כמעט אפסי. עיסויים טובים מאטים את הירידה וקונים זמן עד שהמכשיר מגיע.</p>
+   <label for="min"><b>הזיזו: כמה דקות עברו מההתמוטטות?</b></label>
+   <input type="range" id="min" class="slider" min="0" max="10" value="0" step="1">
+   <div class="big" id="minOut">0 דקות</div>
+   <div class="surv" aria-hidden="true"><i id="survBar" style="width:100%">100%</i></div>
+   <p class="small">הפס מראה סיכוי יחסי לעומת דפיברילציה מיידית, לפי ההערכה של כ-10% ירידה בכל דקה. זו המחשה, לא חישוב רפואי מדויק.</p>
+   <p id="minMsg" style="font-weight:700"></p>
+  </div>
+  <div>
+   <div class="card">
+    <h3>לכן: אל תחכו לאמבולנס</h3>
+    <p>אמבולנס מגיע לרוב אחרי כמה דקות. הדפיברילטור בתחנה נמצא כמה מטרים מכם. <b>שלחו מישהו להביא אותו מיד</b>, ובינתיים התחילו עיסויים.</p>
+    <label for="where"><b>איפה הדפיברילטור הקרוב אליכם?</b></label>
+    <input class="txt" id="where" placeholder="למשל: ליד יומן התחנה, קומה 1">
+    <p class="small" style="margin-top:6px">נשמר רק בדפדפן שלכם. אם אתם לא יודעים, בררו עוד היום.</p>
+   </div>
+   <div class="note">אפליקציית מד"א מציגה דפיברילטורים ציבוריים קרובים, וגם המוקדן ב-101 יכול להכווין אתכם למכשיר הקרוב.</div>
+  </div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 5 -->
+<section class="mod" id="chain"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 5</div>
+ <h2>שרשרת ההצלה: הסדר הנכון</h2>
+ <div class="grid2">
+  <div>
+   <p class="lead">לחצו על השלבים <b>לפי הסדר הנכון</b>. טעיתם? תקבלו רמז.</p>
+   <div class="order" id="order"></div>
+   <div class="fb" id="orderFb"></div>
+   <button class="ghost" id="orderReset">ערבוב מחדש</button>
+  </div>
+  <div>
+   <ol class="steps" id="stepsFull" hidden></ol>
+   <div class="card" id="stepsWait"><h3>אחרי שתסדרו את השלבים</h3><p>יופיע כאן הסבר מלא על כל שלב.</p></div>
+  </div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 6 -->
+<section class="mod" id="cpr"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 6</div>
+ <h2>עיסויי חזה: חזק, מהר, בלי להפסיק</h2>
+ <div class="grid2">
+  <div>
+   <ol class="steps">
+    <li><div><b>חשפו את החזה.</b> השכיבו את האדם על הגב, על משטח קשה.</div></li>
+    <li><div><b>כף יד במרכז החזה</b> (החצי התחתון של עצם החזה), כף היד השנייה מעליה, אצבעות שלובות.</div></li>
+    <li><div><b>ידיים ישרות, כתפיים מעל הידיים.</b> לוחצים עם משקל הגוף, לא עם השרירים.</div></li>
+    <li><div><b>עומק 5–6 ס"מ, קצב 100–120 בדקה.</b> משחררים לגמרי בין לחיצה ללחיצה, כדי שהחזה יחזור למקומו.</div></li>
+    <li><div><b>לא מפסיקים</b> חוץ מכשהמכשיר מבקש. אם יש עוד אדם, מתחלפים כל 2 דקות, כי עייפות פוגעת בעומק.</div></li>
+   </ol>
+   <div class="note"><b>הנשמות?</b> אם לא למדתם או לא רוצים, <b>עיסויים בלבד</b> זה בסדר גמור ויעיל. אם עברתם קורס: 30 עיסויים ואז 2 הנשמות.</div>
+  </div>
+  <div class="card">
+   <h3>תרגול קצב</h3>
+   <p>לחצו על הכפתור (או על מקש הרווח) בקצב שנראה לכם נכון. המטרה: להישאר באזור הירוק, 100–120 לדקה.</p>
+   <button class="pad" id="pad">לחצו כאן בקצב</button>
+   <div style="display:flex;justify-content:space-between;align-items:end;margin-top:14px;gap:10px">
+    <div><div class="bpm" id="bpm">--</div><span class="small">לחיצות בדקה</span></div>
+    <div style="text-align:end"><div class="bpm" id="cnt" style="font-size:32px">0</div><span class="small">לחיצות</span></div>
+   </div>
+   <div class="gauge" aria-hidden="true"><div class="needle" id="needle"></div></div>
+   <div class="scale"><span>60</span><span>100</span><span>120</span><span>160</span></div>
+   <div class="fb" id="cprFb" style="margin-top:10px"></div>
+   <div class="btns" style="margin-top:12px"><button id="metro">▶ מטרונום 110</button><button id="cprReset">איפוס</button></div>
+   <p class="small" style="margin-top:8px">טיפ: הקצב של השיר "Stayin' Alive" הוא בדיוק בטווח.</p>
+  </div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 7 -->
+<section class="mod" id="device"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 7</div>
+ <h2>הכירו את ה-Samaritan PAD 350P</h2>
+ <p class="lead">לחצו על חלקי המכשיר. יש רק <b>שני כפתורים</b>, והמכשיר אומר לכם מתי ללחוץ על כל אחד.</p>
+ <div class="grid2">
+  <div class="devwrap" id="exDev"></div>
+  <div>
+   <div class="card partinfo" id="partInfo" aria-live="polite"><h3>בחרו חלק במכשיר</h3><p>הכפתור הירוק, הלב הכתום, הלשונית הירוקה, נורית הסטטוס או הרמקול.</p></div>
+   <div class="btns" id="partBtns" style="margin-top:12px"></div>
+   <div class="note"><b>350P הוא חצי-אוטומטי:</b> כשנדרש שוק, <u>אתם</u> לוחצים על הלב הכתום. (בדגם 360P המכשיר נותן את השוק לבד אחרי ספירה לאחור.)</div>
+  </div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 8 -->
+<section class="mod" id="sim"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 8</div>
+ <h2>סימולציה: הפעילו את המכשיר</h2>
+ <p class="lead">אדם התמוטט בלובי. הוא לא מגיב ולא נושם כרגיל. מישהו כבר התקשר ל-101 ומישהו אחר מעסה. הבאתם את הדפיברילטור. עכשיו תורכם.</p>
+ <label class="voicebox"><input type="checkbox" id="voice"><svg width="26" height="26" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M14 6q3 4 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>השמעת ההנחיות בקול<small>סמנו כדי לשמוע את המכשיר מדבר (אם הדפדפן תומך)</small></span></label>
+ <div class="sim">
+  <div>
+   <div class="screen" aria-live="polite"><div class="spk"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 7h4l5-4v14l-5-4H3z" fill="#0f1f4b"/><path d="M14 6q3 4 0 8" stroke="#0f1f4b" stroke-width="2" fill="none"/></svg></div><p id="simMsg">המכשיר כבוי.<small id="simSub">לחצו על הכפתור הירוק בתחתית המכשיר.</small></p></div>
+   <div class="devwrap" id="simDev" style="margin-top:16px;max-width:320px"></div>
+  </div>
+  <div>
+   <div class="card body" id="bodyCard">
+    <h3 id="bodyTitle">המטופל</h3>
+    <div id="padUI" hidden>
+     <div class="padstep" id="padStep"></div>
+     <div class="tray" id="tray"></div>
+    </div>
+    <svg id="bodySvg" viewBox="0 0 300 330" role="img" aria-label="פלג גוף עליון של המטופל, מבט מלפנים"></svg>
+    <div class="fb" id="simFb"></div>
+    <div class="simact" id="simAct"></div>
+   </div>
+  </div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 9 -->
+<section class="mod" id="special"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 9</div>
+ <h2>מצבים מיוחדים ושאלות נפוצות</h2>
+ <div class="grid2">
+  <div id="accA"></div>
+  <div id="accB"></div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 10 -->
+<section class="mod" id="video"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 10</div>
+ <h2>צפו בסרטון</h2>
+ <div class="vid">
+  <div class="vcard">
+   <div class="vbox"><video controls preload="metadata" playsinline src="mda-aed-video.mp4"></video><div class="vmiss" hidden>הסרטון עדיין לא הועלה ללומדה. <a href="https://www.youtube.com/watch?v=5Qf3oHn85vE">צפייה ב-YouTube</a></div></div>
+   <div class="t"><b>מדריך הסבר ושימוש בדפיברילטור Heartsine 350P</b><span>מגן דוד אדום · עברית · 4:44</span></div>
+  </div> </div>
+ <div class="card" style="margin-top:20px">
+  <h3>בזמן הצפייה, שימו לב ל:</h3>
+  <ul style="margin:0;padding-inline-start:22px">
+   <li>כמה מהר עובר הזמן מהדלקת המכשיר ועד הדבקת המדבקות (שניות ספורות).</li>
+   <li>מתי המכשיר אומר "אל תיגעו במטופל".</li>
+   <li>שאחרי השוק <b>חוזרים מיד לעיסויים</b>, בלי לבדוק כלום.</li>
+  </ul>
+  <div class="vstat" id="vstat">מומלץ לצפות בסרטון עד הסוף.</div>
+ </div>
+ <div class="pager"></div>
+</div></section>
+
+<!-- 11 -->
+<section class="mod" id="quiz"><div class="wrap">
+ <div class="kicker" style="color:var(--red)">פרק 11</div>
+ <h2>מבחן מסכם</h2>
+ <div class="qbox" id="qbox"></div>
+ <div class="pager"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">הלומדה מבוססת על ההדרכה הפנימית "דפיברילטור Samaritan PAD 350P" ועל הנחיות ההחייאה העדכניות (ERC 2021, AHA, מד"א). היא אינה מחליפה קורס מעשי. בחירום יש להתקשר למוקד <b>101</b>.<br>הלומדה נוצרה על ידי הדר בן שוע.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='aed-lomda-copy-v1';
+let st={done:[],where:'',quiz:null};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(st.done))st.done=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const G={ecg:new Set(),scen:new Set(),slid:false,chain:false,taps:0,rate:false,metro:false,parts:new Set(),sim:false,det:new Set(),vid:false};
+
+/* ---------- device svg ---------- */
+const dev=id=>`<svg viewBox="0 0 260 310" role="img" aria-label="דפיברילטור Samaritan PAD 350P" id="${id}">
+<path d="M18 150A112 122 0 0 1 242 150V272Q242 292 222 292H38Q18 292 18 272Z" fill="#ffc72c" stroke="#d9a100" stroke-width="3"/>
+<path d="M44 154A86 96 0 0 1 216 154V256Q216 270 202 270H58Q44 270 44 256Z" fill="#0f1f4b"/>
+<text x="130" y="76" text-anchor="middle" font-size="9" fill="#9fc3ff" font-family="Arial" font-weight="700" direction="ltr">SAM 350P</text>
+<g stroke="#9fc3ff" fill="none" stroke-width="2"><circle cx="130" cy="96" r="10"/><path d="M104 140Q108 112 130 110Q152 112 156 140"/></g>
+<rect x="111" y="117" width="9" height="11" rx="2" fill="#9fc3ff"/><rect x="142" y="127" width="9" height="11" rx="2" fill="#9fc3ff"/>
+<g class="part" data-part="led" tabindex="0"><circle cx="190" cy="118" r="9" fill="#ffffff10"/><circle class="led blink" cx="190" cy="118" r="5" fill="#2bd46a"/></g>
+<g class="part" data-part="shock" tabindex="0"><path class="shockBtn" d="M130 196C102 178 104 152 118 152 125 152 129 157 130 161 131 157 135 152 142 152 156 152 158 178 130 196Z" fill="#ff8a00" stroke="#ffd29a" stroke-width="2"/><path d="M133 158 122 176h8l-4 13 12-18h-8z" fill="#fff"/></g>
+<g class="part" data-part="on" tabindex="0"><circle class="onBtn" cx="130" cy="224" r="13" fill="#19b45a" stroke="#9cf0bd" stroke-width="2"/><path d="M125 219a7 7 0 1 0 10 0M130 216v8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<g class="part" data-part="spk" tabindex="0"><ellipse cx="130" cy="254" rx="24" ry="10" fill="#e8eef7"/><g fill="#8c97b3"><circle cx="118" cy="254" r="1.6"/><circle cx="124" cy="251" r="1.6"/><circle cx="124" cy="257" r="1.6"/><circle cx="130" cy="254" r="1.6"/><circle cx="136" cy="251" r="1.6"/><circle cx="136" cy="257" r="1.6"/><circle cx="142" cy="254" r="1.6"/></g></g>
+<g class="part" data-part="tab" tabindex="0"><path class="tabEl" d="M118 290h24l-3 16h-18z" fill="#19b45a" stroke="#0e7a3b" stroke-width="1.5"/></g>
+</svg>`;
+$('#heroDev').innerHTML=dev('d0');$('#exDev').innerHTML=dev('d1');$('#simDev').innerHTML=dev('d2');
+
+/* ---------- modules / nav ---------- */
+const mods=[['intro','פתיחה'],['heart','מה זה דום לב'],['when','מתי משתמשים'],['time','כל דקה קובעת'],['chain','שרשרת ההצלה'],['cpr','עיסויים'],['device','הכרת המכשיר'],['sim','סימולציה'],['special','מצבים מיוחדים'],['video','סרטון'],['quiz','מבחן']];
+$('#nav').innerHTML=mods.map(([id,t],i)=>`<a href="#${id}" data-id="${id}">${i+1}. ${t}</a>`).join('');
+$$('.mod .pager').forEach(p=>{
+ const id=p.closest('.mod').id;if(id==='intro')return;
+ const i=mods.findIndex(m=>m[0]===id),pr=mods[i-1],nx=mods[i+1];
+ p.innerHTML=`<button class="ghost" data-go="${pr[0]}">→ ${pr[1]}</button>`+(nx?`<button class="cta" data-go="${nx[0]}">${nx[1]} ←</button>`:'');
+});
+let cur='intro';
+const ix=id=>mods.findIndex(m=>m[0]===id);
+const isDone=id=>st.done.includes(id);
+const allowed=()=>true;
+const firstOpen=()=>(mods.find(m=>!isDone(m[0]))||mods[mods.length-1])[0];
+function show(){
+ let id=location.hash.slice(1);if(ix(id)<0)id='intro';
+ if(!allowed(id)){location.replace('#'+firstOpen());return}
+ cur=id;
+ $$('.mod').forEach(s=>s.classList.toggle('show',s.id===id));
+ const on=$(`#nav a[data-id="${id}"]`);on&&on.scrollIntoView({inline:'center',block:'nearest'});
+ window.scrollTo(0,0);
+ const g=$('#'+id+' .gate');
+ if(g&&id!=='intro'){if(isDone(id)){g.hidden=false;g.className='gate ok';g.innerHTML=id==='quiz'?'<b>✓ עברתם את המבחן.</b> אפשר לעשות אותו שוב לתרגול.':'<b>✓ כבר השלמתם את הפרק הזה.</b> אפשר לעבור עליו שוב, או להמשיך ישר לפרק הבא.'}else g.hidden=true}
+ refresh();
+}
+function navState(){
+ $$('#nav a').forEach(a=>{const k=a.dataset.id;a.classList.toggle('on',k===cur);a.classList.toggle('done',isDone(k));a.classList.toggle('lock',!allowed(k))});
+ $$('.pager .cta[data-go]').forEach(b=>{const m=b.closest('.mod').id;b.classList.remove('locked')});
+}
+function progress(){
+ const p=Math.round(st.done.length/mods.length*100);
+ $('#bar').style.width=p+'%';$('#pct').textContent=p+'%';
+}
+function tryGo(id){
+ refresh();
+ if(ix(id)<=ix(cur)||allowed(id)){location.hash=id;return}
+ const m=isDone(cur)?firstOpen():cur;
+ if(m!==cur){location.hash=m;setTimeout(()=>gateFail(m),60);return}
+ gateFail(cur);
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){tryGo(g.dataset.go);return}
+ const a=e.target.closest('#nav a');if(a){e.preventDefault();tryGo(a.dataset.id)}});
+addEventListener('hashchange',show);
+
+/* ---------- ECG ---------- */
+function ecgPath(k){
+ let d='M0 85',x=0;
+ if(k==='nsr'){while(x<1200){d+=` L${x+40} 85 L${x+50} 78 L${x+60} 85 L${x+70} 85 L${x+76} 95 L${x+84} 20 L${x+92} 110 L${x+98} 85 L${x+130} 85 Q${x+145} 65 ${x+160} 85 L${x+200} 85`;x+=200}}
+ else if(k==='vf'){let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;while(x<1200){const w=22+r()*18,a=20+r()*38;d+=` Q${x+w/2} ${85-a} ${x+w} 85 Q${x+w*1.5} ${85+a*.9} ${x+w*2} 85`;x+=w*2}}
+ else{while(x<1200){d+=` L${x+60} ${85+(x%180?1:-2)}`;x+=60}}
+ return d;
+}
+const ecgInfo={
+ nsr:['קצב סינוס תקין · 75 לדקה','שוק? לא. הלב תקין','זה מה שאנחנו רוצים לראות: כל פעימה היא שאיבת דם מסודרת. לאדם עם קצב כזה יש דופק והוא לרוב בהכרה.',false],
+ vf:['פרפור חדרים (VF) · 200-300 "פעימות" לדקה','שוק? כן! זה בדיוק המצב שהמכשיר מטפל בו','הלב רועד בחוסר סדר ולא שואב דם. מכת חשמל מוקדמת יכולה להחזיר אותו לקצב תקין. כל דקה בלי שוק מקטינה את הסיכוי.',true],
+ asys:['אסיסטולה (קו ישר)','שוק? לא. המכשיר לא ייתן שוק','אין פעילות חשמלית, ולכן אין מה "לאפס". מה שעוזר כאן הוא עיסויים רציפים עד שצוות מד"א מגיע. המכשיר ימשיך להנחות אתכם.',false]};
+function setEcg(k){
+ const p=ecgPath(k);
+ $('#ecgSvg').innerHTML=`<path d="${p}" fill="none" stroke="#3dff7a" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+ const [l,v,t,sh]=ecgInfo[k];$('#ecgLbl').textContent=l;$('#ecgV').textContent=v;$('#ecgV').style.color=sh?'var(--red)':'var(--ok)';$('#ecgT').textContent=t;
+ $$('[data-ecg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ecg===k));
+}
+$$('[data-ecg]').forEach(b=>b.onclick=()=>{G.ecg.add(b.dataset.ecg);setEcg(b.dataset.ecg)});setEcg('vf');
+
+/* ---------- scenarios ---------- */
+const scen=[
+ ['אישה כבת 55 התמוטטה בתור. היא לא מגיבה כשקוראים לה ומטפחים על כתפיה, והחזה שלה לא זז.',true,'נכון: לא מגיבה ולא נושמת, כלומר דום לב. התקשרו ל-101, התחילו עיסויים ושלחו מישהו להביא דפיברילטור.'],
+ ['גבר מתלונן על לחץ חזק בחזה. הוא מזיע ומדבר איתכם.',false,'הוא בהכרה ונושם, ולכן לא מחברים דפיברילטור. התקשרו מיד ל-101 (ייתכן שזה התקף לב), הושיבו אותו, ו<b>הביאו את המכשיר לידו</b> למקרה שיאבד הכרה.'],
+ ['נער התעלף, התעורר אחרי כמה שניות ונושם רגיל.',false,'מי שנושם כרגיל ומגיב לא צריך דפיברילטור. השכיבו אותו, השגיחו עליו והתקשרו ל-101 לייעוץ.'],
+ ['אדם שוכב על הרצפה, לא מגיב ונושם בחרחורים איטיים ורועשים, פעם בכמה שניות.',true,'נכון! נשימות דג (נשימות אגונאליות - גאספינג) <b>אינן</b> נשימה תקינה. זה דום לב. מתחילים עיסויים ומחברים מכשיר.'],
+ ['ילד הוצא מבריכה. הוא לא מגיב ולא נושם.',true,'כן. מתחילים החייאה מיד (אם עברתם קורס, מתחילים ב-5 הנשמות), מנגבים את החזה ומחברים. אם יש מחסנית ילדים, משתמשים בה.']];
+$('#scen').innerHTML=scen.map(([q],i)=>`<div class="card"><div class="q">${q}</div><div class="btns"><button data-s="${i}" data-a="1">לחבר דפיברילטור</button><button data-s="${i}" data-a="0">לא צריך דפיברילטור</button></div><div class="fb" id="sf${i}"></div></div>`).join('');
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const [,ans,ex]=scen[b.dataset.s],ok=(b.dataset.a==='1')===ans,f=$('#sf'+b.dataset.s);if(ok)G.scen.add(+b.dataset.s);f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'<b>נכון.</b> ':'<b>לא בדיוק.</b> ')+ex});
+
+/* ---------- survival slider ---------- */
+const sl=$('#min');
+function surv(){const m=+sl.value,v=Math.max(0,100-10*m);$('#minOut').textContent=m===1?'דקה אחת':m+' דקות';const b=$('#survBar');b.style.width=Math.max(v,0)+'%';b.textContent=v?v+'%':'';
+ $('#minMsg').textContent=m===0?'דפיברילציה מיידית: הסיכוי הטוב ביותר.':m<=3?'עדיין יש סיכוי טוב, אבל רק אם פועלים עכשיו.':m<=6?'הסיכוי יורד מהר. עיסויים רציפים חיוניים כדי לקנות זמן.':'בלי עיסויים ודפיברילציה, הסיכוי כמעט אפסי.'}
+sl.oninput=()=>{G.slid=true;surv()};surv();
+const w=$('#where');w.value=st.where||'';w.oninput=()=>{st.where=w.value;save()};
+
+/* ---------- chain order ---------- */
+const chain=[
+ ['בדקו שהסביבה בטוחה','תנועה, חשמל, אש, אלימות. אל תהפכו לנפגעים נוספים.'],
+ ['בדקו הכרה: טפחו על הכתפיים וקראו בקול','"אתה שומע אותי?" אם אין תגובה, קראו בקול לעזרה מהסובבים.'],
+ ['בדקו נשימה, עד 10 שניות','הסתכלו על החזה. לא נושם, או רק חרחורים? זה דום לב. לא בודקים דופק.'],
+ ['התקשרו ל-101 ושלחו מישהו להביא דפיברילטור','הפעילו רמקול והשאירו את הטלפון לידכם. המוקדן ידריך אתכם. הצביעו על אדם מסוים: "אתה, תביא את הדפיברילטור!"'],
+ ['התחילו עיסויים מיד','במרכז החזה, 100–120 בדקה, 5–6 ס"מ. לא עוצרים.'],
+ ['הדפיברילטור הגיע: הדליקו ועשו מה שהוא אומר','מדליקים, מדביקים מדבקות ומקשיבים. מי שמעסה ממשיך לעסות עד שהמכשיר מבקש להתרחק.']];
+let nextI=0;
+function buildOrder(){nextI=0;const idx=chain.map((_,i)=>i).sort(()=>Math.random()-.5);$('#order').innerHTML=idx.map(i=>`<button data-o="${i}">${chain[i][0]}</button>`).join('');$('#orderFb').className='fb';$('#stepsFull').hidden=true;$('#stepsWait').hidden=false}
+$('#order').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.classList.contains('placed'))return;const i=+b.dataset.o,f=$('#orderFb');
+ if(i===nextI){b.classList.add('placed');b.textContent=(i+1)+'. '+chain[i][0];nextI++;f.className='fb ok';f.textContent=nextI<chain.length?'נכון! מה בא אחר כך?':'מצוין, זה הסדר הנכון!';
+  if(nextI===chain.length){G.chain=true;$('#stepsFull').innerHTML=chain.map(([t,d])=>`<li><div><b>${t}</b><br>${d}</div></li>`).join('');$('#stepsFull').hidden=false;$('#stepsWait').hidden=true}}
+ else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');f.className='fb no';f.textContent='לא עכשיו. רמז: '+['קודם כול, דאגו לביטחון שלכם.','לפני הכול צריך לדעת אם הוא בכלל מגיב.','לפני שמזעיקים, בודקים אם הוא נושם כרגיל.','לפני העיסויים, מזעיקים עזרה ומכשיר. עם רמקול אפשר לעשות את זה במקביל.','עד שהמכשיר מגיע, הידיים שלכם על החזה.','המכשיר מגיע בסוף, אחרי שהעיסויים כבר התחילו.'][nextI]}});
+$('#orderReset').onclick=buildOrder;buildOrder();
+
+/* ---------- CPR trainer ---------- */
+let taps=[],count=0,metroT=null,ac=null;
+function tap(){const t=performance.now();taps.push(t);taps=taps.filter(x=>t-x<4000).slice(-8);count++;G.taps++;$('#cnt').textContent=count;const p=$('#pad');p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),80);
+ if(taps.length>=4){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1),bpm=Math.round(60000/iv);$('#bpm').textContent=bpm;$('#needle').style.insetInlineStart=Math.min(100,Math.max(0,(bpm-60)/100*100))+'%';
+  const f=$('#cprFb');if(bpm<100){f.className='fb no';f.textContent='לאט מדי. הגבירו קצב.'}else if(bpm>120){f.className='fb no';f.textContent='מהר מדי. בקצב כזה החזה לא מספיק לחזור למקומו.'}else{G.rate=true;f.className='fb ok';f.textContent='מצוין! זה הקצב הנכון. שמרו עליו.'}}}
+$('#pad').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+$('#pad').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('#cpr').classList.contains('show')&&e.target.tagName!=='INPUT'&&e.target.id!=='pad'&&e.target.tagName!=='BUTTON'){e.preventDefault();tap()}});
+function beep(){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.09)}catch(e){}}
+$('#metro').onclick=()=>{G.metro=true;if(metroT){clearInterval(metroT);metroT=null;$('#metro').textContent='▶ מטרונום 110';return}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}metroT=setInterval(beep,60000/110);$('#metro').textContent='■ עצירת מטרונום'};
+$('#cprReset').onclick=()=>{taps=[];count=0;$('#cnt').textContent=0;$('#bpm').textContent='--';$('#needle').style.insetInlineStart='0';$('#cprFb').className='fb'};
+
+/* ---------- device explorer ---------- */
+const parts={
+ on:['כפתור הפעלה (ירוק)','<b>הדבר הראשון שעושים.</b> לחיצה אחת מדליקה את המכשיר, ומרגע זה הוא מדבר אליכם בעברית ומדריך אתכם צעד אחר צעד. אותו כפתור גם מכבה את המכשיר, אבל לא מכבים אותו עד שצוות מד"א מגיע.'],
+ tab:['לשונית ירוקה','משכו אותה כדי לפתוח את מחסנית המדבקות (Pad-Pak). בפנים יש שתי מדבקות דביקות עם ציור שמראה בדיוק איפה להדביק כל אחת. המחסנית מכילה גם את הסוללה.'],
+ shock:['כפתור שוק (לב כתום עם ברק)','<b>לוחצים רק כשהמכשיר מבקש</b> והכפתור מהבהב. לפני הלחיצה מוודאים שאף אחד לא נוגע במטופל וקוראים "כולם להתרחק!". אם השוק לא נדרש, הכפתור לא יעבוד גם אם תלחצו.'],
+ led:['נורית סטטוס','המכשיר בודק את עצמו באופן קבוע. <b>נורית ירוקה מהבהבת פירושה שהמכשיר תקין ומוכן.</b> אם הנורית אדומה, או שהמכשיר מצפצף, דווחו מיד לגורם האחראי על המכשיר.'],
+ spk:['רמקול','ממנו יוצאות ההנחיות הקוליות בעברית, וגם מטרונום שמכתיב קצב עיסויים. אם יש רעש סביבכם, השתיקו את האנשים או קרבו את האוזן.']};
+$('#partBtns').innerHTML=Object.entries(parts).map(([k,[t]])=>`<button data-pp="${k}">${t.split(' (')[0]}</button>`).join('');
+function showPart(k){G.parts.add(k);const [t,d]=parts[k];$('#partInfo').innerHTML=`<h3>${t}</h3><p>${d}</p>`}
+$('#d1').addEventListener('click',e=>{const p=e.target.closest('.part');p&&showPart(p.dataset.part)});
+$('#d1').addEventListener('keydown',e=>{const p=e.target.closest('.part');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPart(p.dataset.part)}});
+$('#partBtns').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');b&&showPart(b.dataset.pp)});
+
+/* ---------- simulator ---------- */
+const ZONES=[[100,122],[212,218]];
+function bodyMarkup(){return `<circle cx="150" cy="36" r="27" fill="#f0c9a8" stroke="#c99a7a" stroke-width="2"/>
+<path d="M66 330V158Q66 98 110 88L132 80V62Q150 57 168 62V80L190 88Q234 98 234 158V330Z" fill="#f6d6b8" stroke="#c99a7a" stroke-width="2"/>
+<path d="M108 92Q128 100 145 96M155 96Q172 100 192 92" stroke="#c99a7a" stroke-width="2" fill="none"/>
+<path d="M150 100V196" stroke="#d9b090" stroke-width="2"/><circle cx="118" cy="160" r="3" fill="#c98f6a"/><circle cx="182" cy="160" r="3" fill="#c98f6a"/>
+<path d="M90 205Q118 215 140 210M160 210Q182 215 210 205" stroke="#e6c3a3" stroke-width="2" fill="none"/>
+<g id="zones">${ZONES.map(([x,y])=>`<ellipse class="zone" cx="${x}" cy="${y}" rx="30" ry="34"/>`).join('')}</g><g id="placed"></g>
+<text x="34" y="300" font-size="13" font-weight="700" fill="#8a7462" text-anchor="middle">ימין</text><text x="34" y="316" font-size="13" fill="#8a7462" text-anchor="middle">המטופל</text><text x="266" y="300" font-size="13" font-weight="700" fill="#8a7462" text-anchor="middle">שמאל</text><text x="266" y="316" font-size="13" fill="#8a7462" text-anchor="middle">המטופל</text>`}
+$('#bodySvg').innerHTML=bodyMarkup();
+const d2=$('#d2'),onB=d2.querySelector('.onBtn'),shB=d2.querySelector('.shockBtn'),tabE=d2.querySelector('.tabEl'),led=d2.querySelector('.led');
+let S='off',padSel=0,placed=[],cleared=false,cprN=0,cprT=null,timers=[];
+function say(m,sub){$('#simMsg').innerHTML=m+(sub?`<small>${sub}</small>`:'');if($('#voice').checked){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.replace(/שוק/g,'שׁוֹק').replace(/מהבהב/g,'מְהַבְהֵב'));u.lang='he-IL';speechSynthesis.speak(u)}catch(e){}}}
+function fb(ok,t){const f=$('#simFb');f.className='fb '+(ok===null?'':ok?'ok':'no');f.innerHTML=t||'';if(ok===null)f.className='fb'}
+function act(list){$('#simAct').innerHTML=list.map(([id,t,alt])=>`<button data-act="${id}" class="${alt?'alt':''}">${t}</button>`).join('')}
+function glow(el,on){el.classList.toggle('pulse',on)}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function reset(){timers.forEach(clearTimeout);timers=[];S='off';placed=[];cleared=false;cprN=0;$('#placed').innerHTML='';$('#padUI').hidden=true;$$('.zone').forEach(z=>z.classList.remove('now'));
+ [onB,shB,tabE].forEach(e=>glow(e,false));glow(onB,true);shB.classList.remove('blink');led.setAttribute('fill','#2bd46a');
+ say('המכשיר כבוי.','לחצו על הכפתור הירוק בתחתית המכשיר.');fb(null);act([]);$('#bodyTitle').textContent='המטופל'}
+d2.addEventListener('click',e=>{const p=e.target.closest('.part');if(!p)return;const k=p.dataset.part;
+ if(S==='off'){if(k==='on'){S='tab';glow(onB,false);glow(tabE,true);say('התקשרו מיד לעזרה רפואית. משכו את הלשונית הירוקה.','משכו את הלשונית הירוקה בתחתית המכשיר.');fb(true,'מצוין. המכשיר דולק ומדבר. כבר בשלב הזה ודאו שמישהו התקשר ל-101.')}else fb(false,'קודם מדליקים: הכפתור הירוק העגול.');return}
+ if(S==='tab'){if(k==='tab'){S='pads';glow(tabE,false);$('#bodyTitle').textContent='הדביקו את המדבקות';say('הסירו בגדים מהחזה. קלפו את המדבקות והדביקו לפי הציור.','על כל מדבקה יש ציור שמראה איפה להדביק אותה.');fb(true,'המדבקות בחוץ. גזרו או קרעו בגדים אם צריך. מהירות חשובה יותר מנימוס.');padStart();$('#bodyCard').scrollIntoView({behavior:'smooth',block:'start'})}else fb(false,'עכשיו מושכים את הלשונית הירוקה כדי לפתוח את המדבקות.');return}
+ if(S==='shock'){if(k==='shock'){if(!cleared){fb(false,'רגע! לפני הלחיצה מסתכלים על המטופל ומוודאים שאף אחד לא נוגע בו. לחצו קודם על "כולם להתרחק!".');return}giveShock()}else fb(false,'המכשיר מבקש ללחוץ על הלב הכתום המהבהב.');return}
+ if(k==='shock'&&S!=='shock'){fb(false,'כפתור השוק פועל רק כשהמכשיר מבקש שוק. אל תלחצו עליו סתם.')}
+ else if(k==='on'&&S!=='off'){fb(false,'לא מכבים את המכשיר! הוא נשאר מחובר ודולק עד שצוות מד"א מגיע.')}
+});
+const PADTXT=[
+ '<b>מדבקה 1 מתוך 2:</b> גררו את המדבקה (או לחצו עליה ואז על הגוף) אל <b>החלק העליון של החזה, בצד ימין של המטופל</b>, ממש מתחת לעצם הבריח. המקום מסומן בעיגול מהבהב.',
+ '<b>מדבקה 2 מתוך 2:</b> עכשיו גררו את המדבקה השנייה אל <b>צד שמאל של המטופל</b>, על הצלעות, כמה סנטימטרים מתחת לבית השחי. גם המקום הזה מסומן.'];
+function padStart(){padSel=0;$('#padUI').hidden=false;$('#tray').innerHTML=[0,1].map(i=>`<div class="chip" data-pad="${i}" role="button" tabindex="0" aria-label="מדבקה ${i+1}"><span>${i+1}</span></div>`).join('');padUpdate()}
+function padUpdate(){const n=placed.length;$('#padStep').innerHTML=PADTXT[n]||'';
+ $$('#tray .chip').forEach((c,i)=>{c.classList.toggle('used',i<n);c.classList.toggle('wait',i>n);c.classList.toggle('sel',i===n&&padSel===n)});
+ $$('.zone').forEach((z,i)=>z.classList.toggle('now',i===n))}
+function svgPt(cx,cy){const svg=$('#bodySvg'),pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function tryPlace(cx,cy){const n=placed.length,p=svgPt(cx,cy),[x,y]=ZONES[n];
+ if(p.x<0||p.y<0||p.x>300||p.y>330)return;
+ if(Math.hypot(p.x-x,p.y-y)>48){fb(false,n===0?'קצת לא במקום. מדבקה 1 הולכת <b>למעלה, מתחת לעצם הבריח, בצד ימין של המטופל</b>. מבחינתכם, כשאתם מסתכלים עליו, זה הצד השמאלי. כוונו אל העיגול המהבהב.':'קצת לא במקום. מדבקה 2 הולכת <b>לצד שמאל של המטופל, נמוך יותר, מתחת לבית השחי</b>. מבחינתכם זה הצד הימני. כוונו אל העיגול המהבהב.');return}
+ placed.push({z:n,p:n});
+ $('#placed').insertAdjacentHTML('beforeend',`<g><rect x="${x-22}" y="${y-28}" width="44" height="56" rx="10" fill="#fff" stroke="#0f1f4b" stroke-width="2"/><rect x="${x-14}" y="${y-19}" width="28" height="38" rx="6" fill="#6f86c9"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${n+1}</text></g>`);
+ padSel=placed.length;padUpdate();
+ if(placed.length<2){fb(true,'מצוין! המדבקה הראשונה במקום. עכשיו המדבקה השנייה.');return}
+ $('#padUI').hidden=true;analyze(true)}
+let drag=null;
+$('#tray').addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||S!=='pads'||+c.dataset.pad!==placed.length)return;e.preventDefault();
+ const g=c.cloneNode(true);g.classList.add('ghost-pad');g.classList.remove('sel');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';document.body.appendChild(g);
+ drag={g,x:e.clientX,y:e.clientY,moved:false};c.setPointerCapture(e.pointerId)});
+$('#tray').addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;d.g.remove();
+ if(!d.moved){padSel=placed.length;padUpdate();fb(true,'המדבקה בידיים שלכם. עכשיו לחצו על העיגול המהבהב בגוף המטופל.');return}
+ const r=$('#bodySvg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){fb(false,'שחררו את המדבקה <b>על הגוף של המטופל</b>, בתוך העיגול המהבהב.');return}
+ tryPlace(e.clientX,e.clientY)};
+$('#tray').addEventListener('pointerup',endDrag);$('#tray').addEventListener('pointercancel',()=>{if(drag){drag.g.remove();drag=null}});
+$('#tray').addEventListener('keydown',e=>{const c=e.target.closest('.chip');if(c&&(e.key==='Enter'||e.key===' ')&&+c.dataset.pad===placed.length){e.preventDefault();const z=$$('.zone')[placed.length].getBoundingClientRect();tryPlace(z.left+z.width/2,z.top+z.height/2)}});
+$('#bodySvg').addEventListener('click',e=>{if(S!=='pads')return;if(padSel!==placed.length){fb(false,'קודם לחצו על <b>מדבקה '+(placed.length+1)+'</b> שמעל הגוף, או גררו אותה למקום.');return}tryPlace(e.clientX,e.clientY)});
+function analyze(first){S='analyze';fb(null);$('#bodyTitle').textContent='המכשיר מנתח';
+ say('מנתח קצב לב. אל תיגעו במטופל.','מה אתם עושים עכשיו?');
+ act([['hands','ממשיך לעסות בזמן הניתוח',1],['back','מרים ידיים ומתרחק',0]]);
+ $('#simAct').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='hands'){fb(false,'לא! תנועה של המטופל משבשת את הניתוח. בזמן שהמכשיר אומר "מנתח" <b>אף אחד לא נוגע</b>, ומי שעיסה מרים ידיים.');return}
+  fb(true,'נכון. ידיים למעלה, אף אחד לא נוגע.');act([]);
+  later(()=>first?shockAdvised():noShock(),2200)}}
+function shockAdvised(){S='shock';cleared=false;led.setAttribute('fill','#ff8a00');shB.classList.add('blink');glow(shB,true);
+ say('מומלץ שוק. התרחקו מהמטופל. לחצו על הכפתור הכתום המהבהב, עכשיו.','קודם ודאו שאף אחד לא נוגע, ואז לחצו על הלב הכתום.');
+ act([['clear','כולם להתרחק!',0]]);
+ $('#simAct').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;cleared=true;fb(true,'הכרזתם בקול והסתכלתם: אף אחד לא נוגע. עכשיו לחצו על הלב הכתום שבמכשיר.');act([])}}
+function giveShock(){S='cpr';shB.classList.remove('blink');glow(shB,false);led.setAttribute('fill','#2bd46a');
+ const svg=$('#bodySvg');svg.style.filter='brightness(1.6)';later(()=>svg.style.filter='',180);
+ say('השוק ניתן. התחילו החייאה.','חזרו מיד לעיסויים, בלי לבדוק דופק או נשימה.');fb(true,'השוק ניתן. <b>מיד</b> חוזרים לעיסויים. עכשיו כל שנייה בלי עיסויים פוגעת בלב.');startCpr()}
+function startCpr(){cprN=0;$('#bodyTitle').textContent='החייאה';act([['c','לחצו כאן לעיסוי · 0/30',0]]);
+ fb(true,'השוק ניתן. <b>מיד</b> חוזרים לעיסויים.<br><b>בסימולציה:</b> תרגול מקוצר של 30 לחיצות. <b>במציאות:</b> מעסים ברצף כ-<b>2 דקות</b> (כ-200–240 עיסויים), בלי לעצור, עד שהמכשיר אומר שהוא מנתח שוב.');
+ $('#simAct').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;cprN++;b.textContent=`לחצו כאן לעיסוי · ${cprN}/30`;if(cprN>=30){act([]);fb(true,'כאן עברו "שתי דקות" של עיסויים. במציאות המכשיר מנחה אתכם בקצב עם מטרונום, ואחרי כשתי דקות הוא מבקש להתרחק כדי לנתח שוב.');later(()=>analyze(false),1600)}}}
+function noShock(){S='done';G.sim=true;setTimeout(refresh,0);say('שוק אינו מומלץ. התחילו החייאה.','ממשיכים עיסויים. המכשיר ינתח שוב בעוד שתי דקות.');
+ fb(true,'<b>כל הכבוד, סיימתם את הסימולציה!</b> "שוק אינו מומלץ" <u>לא</u> אומר שהכול בסדר. ממשיכים עיסויים, לא מורידים מדבקות ולא מכבים את המכשיר, עד ש: (1) צוות מד"א לוקח פיקוד, (2) המטופל מתעורר ונושם כרגיל, או (3) יש סכנה למציל.');
+ act([['again','התחל מחדש',1]]);$('#simAct').onclick=e=>{if(e.target.closest('[data-act]'))reset()}}
+reset();
+
+/* ---------- special situations ---------- */
+const acc=[
+ ['חזה רטוב או מזיע','נגבו מהר במגבת או בבגד. המדבקות צריכות להיצמד היטב. אם המטופל שוכב במים או בשלולית, הזיזו אותו למקום יבש.'],
+ ['שיער רב על החזה','אם המדבקה לא נצמדת והמכשיר מבקש לבדוק מדבקות, לחצו חזק על המדבקה. אם יש תער בערכה, גלחו במהירות את האזור. אל תבזבזו על זה זמן רב.'],
+ ['קוצב לב או דפיברילטור מושתל','יש בליטה קשה מתחת לעור, לרוב מתחת לעצם הבריח. הדביקו את המדבקה במרחק של כמה סנטימטרים ממנה ולא ישירות עליה. מחברים ומשתמשים כרגיל.'],
+ ['מדבקת תרופה על החזה','קלפו אותה ונגבו את האזור לפני הדבקת המדבקה.'],
+ ['חזייה, תכשיטים ופירסינג','מסירים חזייה (או גוזרים), כי חישוקי מתכת מפריעים. שרשרת מזיזים הצידה. אין צורך לבזבז זמן על הסרת פירסינג שלא נמצא מתחת למדבקה.'],
+ ['ילדים','ילד מעל גיל 8 (או מעל 25 ק"ג): מדבקות רגילות. ילד בגיל 1–8: אם יש מחסנית ילדים (Pediatric-Pak), השתמשו בה. אם אין, <b>השתמשו במדבקות של מבוגר</b>, זה עדיף על פני לא לחבר בכלל. בילד קטן, אם המדבקות נוגעות זו בזו, הדביקו אחת על מרכז החזה ואחת על מרכז הגב.']];
+const acc2=[
+ ['אני יכול להזיק עם המכשיר?','המכשיר נותן שוק <b>רק</b> אם הוא מזהה קצב שצריך שוק. אדם בלי דום לב לא יקבל שוק. הנזק האמיתי הוא לא לפעול בכלל.'],
+ ['אני חושש מאחריות משפטית','בישראל החוק מחייב להושיע אדם בסכנת חיים כשאין סיכון למושיע, ופוטר מאחריות מי שפעל בתום לב כדי לעזור. מי שמנסה להציל חיים מוגן.'],
+ ['מתי מפסיקים?','רק כש: צוות מד"א לוקח את הטיפול, המטופל מתעורר, זז ונושם כרגיל, או שיש סכנה ממשית למציל. גם אם המטופל התעורר, <b>משאירים את המדבקות מחוברות</b> והמכשיר דולק.'],
+ ['המכשיר אומר "בדוק מדבקות"','לחצו חזק על המדבקות, בדקו שהן על עור חשוף ויבש ושהן לא נוגעות זו בזו.'],
+ ['הריון','מטפלים בדיוק כמו בכל מבוגר: עיסויים ודפיברילטור. אם אפשר, מישהו נוסף דוחף בעדינות את הבטן שמאלה.'],
+ ['תחזוקה שגרתית','בדקו מדי פעם שהנורית הירוקה מהבהבת ושתוקף מחסנית המדבקות (Pad-Pak) לא פג. אחרי כל שימוש מחליפים מחסנית. תקלה? דווחו לגורם האחראי.']];
+const accH=a=>a.map(([t,d])=>`<details><summary>${t}</summary><p>${d}</p></details>`).join('');
+$('#accA').innerHTML='<h3>לפני שמדביקים</h3>'+accH(acc);$('#accB').innerHTML='<h3>שאלות שכולם שואלים</h3>'+accH(acc2);
+
+/* ---------- video ---------- */
+$$('.vbox video').forEach(v=>{
+ const box=v.nextElementSibling,file=v.getAttribute('src');let tried=false;
+ const viaBlob=async()=>{if(tried)return;tried=true;v.hidden=true;box.hidden=false;box.textContent='טוען את הסרטון... 0%';
+  try{const r=await fetch(file);if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||26506605,rd=r.body.getReader(),parts=[];let got=0;
+   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;box.textContent='טוען את הסרטון... '+Math.min(99,Math.round(got/tot*100))+'%'}
+   v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));v.hidden=false;box.hidden=true}
+  catch(e){box.innerHTML='לא הצלחנו לטעון את הסרטון. <a href="https://www.youtube.com/watch?v=5Qf3oHn85vE">צפייה ב-YouTube</a>'}};
+ if(v.error||v.networkState===3)viaBlob();else{v.addEventListener('error',viaBlob);let waited=0;const iv=setInterval(()=>{if(tried||v.readyState>0){clearInterval(iv);return}if($('#video').classList.contains('show')&&(waited+=1)>=6){clearInterval(iv);viaBlob()}},1000)}});
+{const v=$('.vbox video');let maxT=0;
+ v.addEventListener('timeupdate',()=>{if(!v.seeking&&v.currentTime<=maxT+2)maxT=Math.max(maxT,v.currentTime)});
+ v.addEventListener('ended',()=>{G.vid=true;refresh()});
+ if(isDone('video'))$('#vstat').textContent='✓ צפיתם בסרטון עד הסוף.'}
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['אדם התמוטט. הוא לא מגיב ונושם בחרחורים איטיים. מה המשמעות?',['הוא נושם, ולכן אין צורך בהחייאה','זה דום לב: מתחילים עיסויים ומביאים דפיברילטור','מחכים דקה ובודקים שוב','נותנים לו מים'],1,'נשימות דג (נשימות אגונאליות - גאספינג) אינן נשימה תקינה. לא מגיב ולא נושם כרגיל פירושו דום לב.'],
+ ['לאיזה מספר מתקשרים כדי להזעיק את מד"א?',['100','102','101','106'],2,'101 הוא מד"א. הפעילו רמקול, והמוקדן ידריך אתכם.'],
+ ['מה הקצב הנכון של עיסויי חזה?',['60–80 לדקה','100–120 לדקה','140–160 לדקה','כמה שיותר מהר'],1,'100–120 לדקה. מהר מדי לא מאפשר לחזה לחזור למקומו ולהתמלא בדם.'],
+ ['מה עומק העיסוי אצל מבוגר?',['1–2 ס"מ','3 ס"מ','5–6 ס"מ','10 ס"מ'],2,'5–6 ס"מ. לוחצים חזק, עם ידיים ישרות ומשקל הגוף.'],
+ ['המכשיר אומר "מנתח קצב לב". מה עושים?',['ממשיכים לעסות','בודקים דופק','אף אחד לא נוגע במטופל','מכבים ומדליקים מחדש'],2,'תנועה משבשת את הניתוח. מרימים ידיים ומחכים.'],
+ ['המכשיר אומר "שוק אינו מומלץ". מה עושים?',['מורידים את המדבקות ומחכים לאמבולנס','ממשיכים מיד בעיסויים','מכבים את המכשיר','לוחצים בכל זאת על כפתור השוק'],1,'"אין צורך בשוק" לא אומר שהכול בסדר. ממשיכים עיסויים, והמכשיר ינתח שוב בעוד כשתי דקות.'],
+ ['מה עושים רגע לפני לחיצה על כפתור השוק?',['בודקים נשימה','מוודאים שאף אחד לא נוגע במטופל וקוראים "כולם להתרחק!"','מורידים מדבקה אחת','נותנים 2 הנשמות'],1,'כך מונעים ממישהו לקבל מכת חשמל.'],
+ ['איפה מדביקים את המדבקות אצל מבוגר?',['שתיהן במרכז החזה','אחת מתחת לעצם הבריח הימנית, אחת בצד שמאל מתחת לבית השחי','על הגב ועל הבטן','על שתי הכתפיים'],1,'כך הזרם עובר דרך הלב. הציור על המדבקות מראה את המיקום.'],
+ ['האם הדפיברילטור ייתן שוק למטופל עם "קו ישר" (אסיסטולה)?',['כן, זה בדיוק התפקיד שלו','לא. במצב כזה ממשיכים בעיסויים','רק אם לוחצים פעמיים','רק בילדים'],1,'זה מיתוס מהסרטים. שוק עוזר בפרפור חדרים, לא בקו ישר.'],
+ ['החזה של המטופל רטוב. מה עושים?',['לא מחברים את המכשיר','מנגבים מהר ומדביקים','מדביקים על הבגדים','מחכים שיתייבש'],1,'ניגוב מהיר ושוב לעבודה. אל תוותרו על המכשיר.'],
+ ['אחרי שניתן שוק, מה עושים מיד?',['בודקים דופק','מחכים לראות אם הוא מתעורר','חוזרים מיד לעיסויים','מורידים את המדבקות'],2,'מיד חוזרים לעיסויים. המכשיר יגיד מתי לעצור.'],
+ ['ילד בן 5 בדום לב, ואין מחסנית ילדים. מה עושים?',['לא מחברים דפיברילטור','מחברים עם מדבקות מבוגר','חותכים את המדבקות לגודל קטן','רק עיסויים'],1,'מדבקות מבוגר עדיפות על פני לא לחבר. אם הן נוגעות זו בזו, אחת מלפנים ואחת על הגב.']];
+let qi=0,score=0,answered=false;
+function renderQ(){if(qi>=Q.length)return finish();const [q,o]=Q[qi];answered=false;
+ $('#qbox').innerHTML=`<div class="qnum">שאלה ${qi+1} מתוך ${Q.length}</div><h3 style="font-size:24px;margin-top:6px">${q}</h3><div class="opts">${o.map((t,i)=>`<button class="opt" data-q="${i}">${t}</button>`).join('')}</div><div class="fb" id="qfb"></div><div id="qnext"></div>`}
+$('#qbox').addEventListener('click',e=>{const b=e.target.closest('[data-q]');
+ if(b&&!answered){answered=true;const [, ,c,ex]=Q[qi],ok=+b.dataset.q===c;if(ok)score++;
+  $$('#qbox .opt').forEach((x,i)=>{if(i===c)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  const f=$('#qfb');f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'<b>נכון!</b> ':'<b>לא נכון.</b> ')+ex;
+  $('#qnext').innerHTML=`<button class="cta" id="qn" style="margin-top:14px">${qi<Q.length-1?'לשאלה הבאה ←':'לתוצאות ←'}</button>`;return}
+ if(e.target.closest('#qn')){qi++;renderQ()}
+ if(e.target.closest('#qagain')){qi=0;score=0;renderQ()}});
+function finish(){const pass=score>=10;if(pass){st.quiz=score;if(!isDone('quiz'))st.done.push('quiz')}save();progress();navState();
+ $('#qbox').innerHTML=`<div class="result"><div class="big" style="color:${pass?'var(--ok)':'var(--red)'}">${score}/${Q.length}</div>
+ <h2>${pass?'עברתם! אתם יודעים להשתמש בדפיברילטור':'כמעט! נסו שוב'}</h2>
+ <p style="margin:auto">${pass?'עכשיו אתם יודעים מתי משתמשים במכשיר ואיך. בפעם הבאה שתעברו ליד דפיברילטור, עצרו לרגע והסתכלו איפה הוא.':'כדי לעבור צריך 10 תשובות נכונות לפחות. עברו שוב על ההסברים ונסו שוב.'}</p>
+ <button class="ghost" id="qagain" style="margin-top:16px">לעשות את המבחן שוב</button></div>
+ <div class="cert"><h3>כרטיס כיס: לזכור בעל פה</h3><ol>
+ <li><b>לא מגיב + לא נושם כרגיל</b> = דום לב. לא בודקים דופק.</li>
+ <li><b>101</b> על רמקול, ושולחים אדם מסוים להביא דפיברילטור.</li>
+ <li><b>עיסויים:</b> מרכז החזה, 100–120 לדקה, 5–6 ס"מ, בלי הפסקות.</li>
+ <li><b>מדליקים</b> (ירוק), <b>מושכים לשונית</b>, <b>מדביקים</b> לפי הציור.</li>
+ <li><b>"מנתח"</b>: לא נוגעים. <b>"מומלץ שוק"</b>: "כולם להתרחק!" ולוחצים על הלב הכתום.</li>
+ <li><b>אחרי השוק או "שוק אינו מומלץ"</b>: מיד חוזרים לעיסויים, עד שמד"א מגיע.</li></ol>
+ ${st.where?`<p style="margin:14px 0 0;color:#ffc72c"><b>הדפיברילטור הקרוב אליי:</b> <span id="cw"></span></p>`:''}</div>`;
+ const cw=$('#cw');if(cw)cw.textContent=st.where}
+renderQ();
+
+/* ---------- progress gating ---------- */
+$$('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)G.det.add(d)}));
+const ECGN={nsr:'לב תקין',vf:'פרפור חדרים',asys:'קו ישר'};
+function pending(id){
+ if(isDone(id))return [];
+ const P=[];
+ if(id==='heart')['nsr','vf','asys'].forEach(k=>{if(!G.ecg.has(k))P.push([$(`[data-ecg="${k}"]`),'לחצו על "'+ECGN[k]+'" וקראו את ההסבר'])});
+ if(id==='when')$$('#scen .card').forEach((c,i)=>{if(!G.scen.has(i))P.push([c.querySelector('.btns'),'ענו נכון על תרחיש '+(i+1)])});
+ if(id==='time'&&!G.slid)P.push([$('#min'),'הזיזו את המחוון וראו איך הסיכוי יורד']);
+ if(id==='chain'&&!G.chain)P.push([$('#order'),'סדרו את כל שלבי שרשרת ההצלה']);
+ if(id==='cpr'){if(G.taps<30)P.push([$('#pad'),'בצעו לפחות 30 לחיצות בכפתור האדום ('+G.taps+'/30)']);else if(!G.rate)P.push([$('#pad'),'הגיעו לפחות פעם אחת לקצב הנכון, 100–120 לדקה']);if(!G.metro)P.push([$('#metro'),'הפעילו את המטרונום ושמעו את הקצב'])}
+ if(id==='device')Object.keys(parts).forEach(k=>{if(!G.parts.has(k))P.push([$(`[data-pp="${k}"]`),'לחצו על "'+parts[k][0].split(' (')[0]+'"'])});
+ if(id==='sim'&&!G.sim){const el=S==='off'||S==='tab'?$('#simDev'):S==='pads'?$('#tray'):$('#simAct');P.push([el,'השלימו את הסימולציה עד הסוף'])}
+ if(id==='special')$$('#special details').forEach(d=>{if(!G.det.has(d))P.push([d.querySelector('summary'),'פתחו את "'+d.querySelector('summary').textContent+'"'])});
+ if(id==='video'&&!G.vid)P.push([$('.vbox'),'צפו בסרטון עד הסוף']);
+ if(id==='quiz')P.push([$('#qbox'),'עברו את המבחן']);
+ return P;
+}
+function gateBox(id){return $('#'+id+' .gate')}
+$$('.mod .pager').forEach(p=>{const d=document.createElement('div');d.className='gate';d.hidden=true;p.prepend(d)});
+function refresh(){
+ const P=pending(cur),need=new Set(P.map(p=>p[0]));
+ $$('.need').forEach(el=>{if(!need.has(el))el.classList.remove('need')});
+ if(!P.length&&!isDone(cur)&&cur!=='quiz'){st.done.push(cur);save();
+  const g=gateBox(cur);if(g&&cur!=='intro'){g.hidden=false;g.className='gate ok';g.innerHTML='<b>✓ השלמתם את הפרק.</b> אפשר להמשיך לפרק הבא.'}
+  if(cur==='video')$('#vstat').textContent='✓ צפיתם בסרטון עד הסוף.'}
+ else{const g=gateBox(cur);if(g&&!g.hidden&&g.classList.contains('no')){if(P.length)g.innerHTML=gateMsg(P);}}
+ navState();progress();
+}
+function gateMsg(P){return '<b>כדי להמשיך, נשאר להשלים:</b><ul>'+P.map(p=>'<li>'+p[1]+'</li>').join('')+'</ul>'}
+function gateFail(id){
+ const P=pending(id);if(!P.length)return;
+ const g=gateBox(id);if(g){g.hidden=false;g.className='gate no';g.innerHTML=gateMsg(P)}
+ P.forEach(([el])=>{if(el){el.classList.remove('need');void el.offsetWidth;el.classList.add('need')}});
+ const f=P[0][0];f&&f.scrollIntoView({behavior:'smooth',block:'center'});
+}
+['click','input','pointerup','keyup'].forEach(t=>document.addEventListener(t,()=>setTimeout(refresh,0)));
+document.addEventListener('toggle',()=>setTimeout(refresh,0),true);
+if(!isDone('intro')){st.done.push('intro');save()}
+{const n=st.done.length,nx=firstOpen();
+ if(n>1){const t=mods[ix(nx)][1],rb=$('#resumeBtn'),sb=$('#startBtn');
+  rb.hidden=false;rb.dataset.go=nx;rb.textContent=isDone('quiz')?'סיימתם את הלומדה! לחזרה על המבחן ←':'המשיכו מהמקום שעצרתם: '+t+' ←';
+  sb.className='ghost';sb.style.color='#fff';sb.style.borderColor='#ffffff80';sb.style.minHeight='50px';sb.textContent='מהפרק הראשון';
+  const nt=$('#resumeNote');nt.hidden=false;nt.textContent='ההתקדמות שלכם נשמרה: השלמתם '+(n-1)+' מתוך '+(mods.length-1)+' פרקים. אפשר לחזור לכל פרק שכבר פתחתם.'}}
+show();
+}
+</script>
+</body>
+</html>
